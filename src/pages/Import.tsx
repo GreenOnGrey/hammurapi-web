@@ -157,7 +157,7 @@ export function ImportPage() {
     <main className="main">
       <div className="crumbs">{t("import.crumbs", { name: j.fileName, size: bytes(j.size, i18n.language) })}</div>
       <h1 className="ftitle" style={{ fontSize: 20 }}>{t("import.previewTitle")}</h1>
-      <div className="meta" style={{ marginBottom: 14 }}>
+      <div className="meta-line" style={{ marginBottom: 14 }}>
         {t("import.summary", { ready: ready.length, failed })}
       </div>
       <div className="imp head"><span /><span>{t("import.colFeature")}</span><span>{t("import.colAreas")}</span><span>{t("import.colCheck")}</span></div>

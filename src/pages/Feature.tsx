@@ -206,7 +206,7 @@ function FeatureView({ f, tab, area, discovery = false }: { f: FeatureCard; tab:
           </div>
         )}
       </div>
-      <div className="meta">
+      <div className="meta-line">
         {f.issues.length > 0 ? <span>{t("feature.issues")} <KeyList keys={f.issues} /></span> : f.imported ? <span className="muted">{t("feature.noDiscovery")}</span> : null}
         {f.release && <span>{t("feature.release")} <KeyList keys={[f.release]} /></span>}
         <a href={f.pr.url} target="_blank" rel="noreferrer"><Icon name="branch" size={14} />{t("feature.pr", { n: f.pr.number })}</a>
@@ -223,7 +223,7 @@ function FeatureView({ f, tab, area, discovery = false }: { f: FeatureCard; tab:
         <NavLink to={`/features/${f.uniqueId}/history`} className={`btn ghost sm metahist${tab === "history" ? " on" : ""}`}><Icon name="clock" size={14} />{t("feature.tabs.history")}</NavLink>
       </div>
 
-      {/* FTR.HMR.DEV-0003 R7: the links of the feature in work, under meta, above the stages */}
+      {/* FTR.HMR.DEV-0003 R7: the links of the feature in work, under the meta line, above the stages */}
       {specPhase && <FeatureLinks featureKey={f.uniqueId} />}
 
       <FeatureStages f={f} tab={tab} />

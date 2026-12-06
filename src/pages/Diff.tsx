@@ -56,7 +56,7 @@ export function DiffPage() {
               ? t("diff.sinceApproval", { when: relativeTime(d.approvedAt, i18n.language) })
               : t("diff.sinceDefault")}
           </h1>
-          <div className="meta" style={{ marginBottom: 16 }}>
+          <div className="meta-line" style={{ marginBottom: 16 }}>
             {d.baseLabel === "approved" ? (
               <span>
                 {t("diff.approvedBy", { name: d.approvedBy ?? "" })} <a href={d.baseUrl} target="_blank" rel="noreferrer">{shortSha(d.base)}</a>

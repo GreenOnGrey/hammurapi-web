@@ -83,7 +83,7 @@ function ReleaseView({ r }: { r: ReleaseCard }) {
         )}
         {p.confirm && <button className="btn primary sm" onClick={() => setDialog("confirm")}><Icon name="check" size={14} />{t("release.confirm")}</button>}
       </div>
-      <div className="meta">
+      <div className="meta-line">
         <span>{t("release.feature")} <KeyLink k={r.feature} /></span>
         {r.issues.length > 0 && <span>{t("feature.issues")} <KeyList keys={r.issues} /></span>}
         <span className="muted">{relativeTime(r.createdAt, i18n.language)}</span>

@@ -91,7 +91,7 @@ function IssueView({ is }: { is: IssueCard }) {
         {is.domain} / <KeyLink k={is.key} plain /> <IssueTypeBadge type={is.type} />
       </div>
       <h1 className="ftitle">{is.title}</h1>
-      <div className="meta">
+      <div className="meta-line">
         <IssueStatusBadge status={is.status} />
         <span>{t(`issueSource.${is.source}`)}{is.author ? ` · ${is.author}` : ""} · {relativeTime(is.createdAt, i18n.language)}</span>
         {is.features.length > 0 && <span>{t("issue.features")} <KeyList keys={is.features} /></span>}
