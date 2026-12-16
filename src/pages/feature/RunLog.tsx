@@ -146,7 +146,7 @@ function RunLogPanel({ featureId, runId, runs, title, onClose, onSwitch }: {
   );
 }
 
-const ICONS: Record<string, string> = { message: "msg", tool: "code", check: "check", step: "branch", done: "flag", stalled: "alert", error: "alert" };
+const ICONS: Record<string, string> = { message: "msg", tool: "code", check: "check", step: "branch", done: "flag", stalled: "alert", error: "alert", status: "dots" };
 
 const logTime = (at: string, lng: string) =>
   new Intl.DateTimeFormat(lng, { hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(new Date(at));
@@ -161,6 +161,8 @@ function entryText(e: RunLogEntry, t: T, lng: string): string {
       return e.text ?? "";
     case "expired":
       return t("log.expired", { days: (d.days as number) ?? 30 });
+    case "status":
+      return t(`log.status.${e.status ?? "started"}`);
     case "check":
       return t(`log.check.${e.status === "finished" ? "finished" : "started"}`, { command: String(d.command ?? ""), status: String(d.status ?? ""),
         attempt: Number(d.attempt ?? 0), max: Number(d.maxAttempts ?? 0) });

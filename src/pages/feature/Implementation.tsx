@@ -65,6 +65,13 @@ function ServiceCard({ f, s }: { f: FeatureCard; s: ServiceImpl }) {
   const [regen, setRegen] = useState(false);
   // FTR.HMR.DEV-0004 R18: an expert runs the agent again once its last task is done, on code generation and validation
   const canRegenerate = latest?.status === "succeeded" && isExpertOf(f.domain) && (f.phase === "codegen" || f.phase === "validation");
+  // FTR.HMR.CMN-0007 R27: an expert updates the PR branch with the default branch, the agent resolves conflicts
+  const canUpdatePR = s.pr?.state === "open" && isExpertOf(f.domain) && (f.phase === "codegen" || f.phase === "validation");
+  const updatePR = useMutation({
+    mutationFn: () => api.post(`/api/v1/features/${f.uniqueId}/codegen/services/${s.service}/update-pr`),
+    onSuccess: () => invalidateFeature(qc, f.uniqueId),
+    onError: (e) => toast({ kind: "error", title: errorText(t, e) }),
+  });
   // The attempt a retry was accepted for — the task and its end: the button stays off until another attempt ends,
   // a new task or the same task again after «Повторить коммит» (it clears finished_at and sets it at the next end).
   const [retried, setRetried] = useState<string | null>(null);
@@ -141,6 +148,13 @@ function ServiceCard({ f, s }: { f: FeatureCard; s: ServiceImpl }) {
         </details>
       )}
       {s.pr ? <PRRow pr={s.pr} /> : <div className="small muted">{t("impl.noPr")}</div>}
+      {canUpdatePR && (
+        <div className="row small" style={{ marginTop: 6 }}>
+          <button className="btn sm" disabled={updatePR.isPending} onClick={() => updatePR.mutate()}>
+            {s.pr?.mergeable === false ? t("impl.resolveConflicts") : t("impl.updatePr")}
+          </button>
+        </div>
+      )}
     </section>
   );
 }
@@ -173,6 +187,7 @@ export function PRRow({ pr }: { pr: PRDTO }) {
         #{pr.number} {pr.title || pr.branch} {!pr.byAgent && <span className="tag-fix">{t("impl.byHuman")}</span>}
       </a>
       <span className={`st pr-st ${ci === "success" ? "approved" : ci === "failure" ? "blocked" : "draft"}`}>CI: {t(`ci.${ci}`, { defaultValue: ci })}</span>
+      {pr.state === "open" && pr.mergeable === false && <span className="st pr-st blocked">{t("impl.conflict")}</span>}
       <span className={`st pr-st ${pr.state === "merged" ? "handed" : pr.review === "approved" || pr.review === "not_required" ? "approved" : pr.review === "changes_requested" ? "blocked" : "in_review"}`}>
         {pr.state === "open" ? t(`review.${pr.review}`) : t(`prState.${pr.state}`)}
       </span>

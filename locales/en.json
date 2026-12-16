@@ -1031,7 +1031,10 @@
     "services": "Services",
     "testCases": "Test cases",
     "noTest": "no test case",
-    "noPrShort": "no PR"
+    "noPrShort": "no PR",
+    "conflict": "conflicts with main",
+    "updatePr": "Update PR",
+    "resolveConflicts": "Resolve conflicts"
   },
   "task": {
     "check_passed": "Check passed",
@@ -1067,7 +1070,9 @@
       "no_changes": "The agent made no changes",
       "git": "Git provider error: {text}",
       "unbound": "The scenario is not bound to a Nabu agent",
-      "branch_moved": "The branch changed after the run of the agent"
+      "branch_moved": "The branch changed after the run of the agent",
+      "timeout": "The task did not finish within the code task timeout",
+      "agent_crashed": "The agent stopped unexpectedly. Retry the task"
     },
     "retryCommit": "Retry the commit",
     "retryCommitHint": "Without a new run of the agent",
@@ -1858,6 +1863,10 @@
     "error": "The log could not be loaded",
     "expired": "The log of the run was deleted after its term ({days} days). The cost of the run is kept.",
     "stalled": "The agent was stopped: {reason}",
+    "status": {
+      "queued": "Queued in Nabu",
+      "started": "Running"
+    },
     "check": {
       "started": "Check: {command}, attempt {attempt} of {max}",
       "finished": "Check: {command} — {status}"
