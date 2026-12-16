@@ -67,6 +67,7 @@ function ServiceCard({ f, s }: { f: FeatureCard; s: ServiceImpl }) {
   const canRegenerate = latest?.status === "succeeded" && isExpertOf(f.domain) && (f.phase === "codegen" || f.phase === "validation");
   // FTR.HMR.CMN-0007 R27: an expert updates the PR branch with the default branch, the agent resolves conflicts
   const canUpdatePR = s.pr?.state === "open" && isExpertOf(f.domain) && (f.phase === "codegen" || f.phase === "validation");
+  const busy = latest?.status === "queued" || latest?.status === "running";
   const updatePR = useMutation({
     mutationFn: () => api.post(`/api/v1/features/${f.uniqueId}/codegen/services/${s.service}/update-pr`),
     onSuccess: () => invalidateFeature(qc, f.uniqueId),
@@ -150,7 +151,7 @@ function ServiceCard({ f, s }: { f: FeatureCard; s: ServiceImpl }) {
       {s.pr ? <PRRow pr={s.pr} /> : <div className="small muted">{t("impl.noPr")}</div>}
       {canUpdatePR && (
         <div className="row small" style={{ marginTop: 6 }}>
-          <button className="btn sm" disabled={updatePR.isPending} onClick={() => updatePR.mutate()}>
+          <button className="btn sm" disabled={updatePR.isPending || busy} title={busy ? t("errors.task_running") : undefined} onClick={() => updatePR.mutate()}>
             {s.pr?.mergeable === false ? t("impl.resolveConflicts") : t("impl.updatePr")}
           </button>
         </div>
@@ -179,6 +180,7 @@ export function CheckBadge({ check }: { check: TaskCheck }) {
 export function PRRow({ pr }: { pr: PRDTO }) {
   const { t } = useTranslation();
   const ci = pr.ciStatus ?? "pending";
+  const conflict = pr.state === "open" && pr.mergeable === false;
   return (
     <div className="pr">
       <Icon name={pr.state === "merged" ? "merge" : "branch"} size={16} />
@@ -187,10 +189,13 @@ export function PRRow({ pr }: { pr: PRDTO }) {
         #{pr.number} {pr.title || pr.branch} {!pr.byAgent && <span className="tag-fix">{t("impl.byHuman")}</span>}
       </a>
       <span className={`st pr-st ${ci === "success" ? "approved" : ci === "failure" ? "blocked" : "draft"}`}>CI: {t(`ci.${ci}`, { defaultValue: ci })}</span>
-      {pr.state === "open" && pr.mergeable === false && <span className="st pr-st blocked">{t("impl.conflict")}</span>}
-      <span className={`st pr-st ${pr.state === "merged" ? "handed" : pr.review === "approved" || pr.review === "not_required" ? "approved" : pr.review === "changes_requested" ? "blocked" : "in_review"}`}>
-        {pr.state === "open" ? t(`review.${pr.review}`) : t(`prState.${pr.state}`)}
-      </span>
+      {conflict ? (
+        <span className="st pr-st blocked">{t("impl.conflict")}</span>
+      ) : (
+        <span className={`st pr-st ${pr.state === "merged" ? "handed" : pr.review === "approved" || pr.review === "not_required" ? "approved" : pr.review === "changes_requested" ? "blocked" : "in_review"}`}>
+          {pr.state === "open" ? t(`review.${pr.review}`) : t(`prState.${pr.state}`)}
+        </span>
+      )}
     </div>
   );
 }

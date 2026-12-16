@@ -609,6 +609,7 @@
   "errors": {
     "regenerate_unavailable": "Regeneration is unavailable: the last task of the service did not succeed or the feature is not on code generation",
     "task_running": "A task of the service is already queued or running",
+    "update_pr_unavailable": "The PR cannot be updated: the feature is not in code generation or validation, or there is no open PR",
     "comment_too_long": "The comment is longer than 4000 characters",
     "invalid_check": "The check command or its timeout is invalid",
     "generic": "Something went wrong ({code}). Try again.",
