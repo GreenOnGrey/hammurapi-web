@@ -3,14 +3,14 @@
 #   API_UPSTREAM: if set, nginx proxies /api, /admin/api, /hooks to this
 #                 address (docker compose); without it only static files are served, and
 #                 the API is on a domain of its own (Kubernetes, FTR.HMR.INFRA-0002).
-FROM node:24-alpine AS build
+FROM mirror.gcr.io/library/node:24-alpine AS build
 WORKDIR /src
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
 RUN npm run build
 
-FROM nginxinc/nginx-unprivileged:1.29-alpine AS release
+FROM mirror.gcr.io/nginxinc/nginx-unprivileged:1.29-alpine AS release
 ARG VERSION=dev
 USER root
 RUN apk upgrade --no-cache
