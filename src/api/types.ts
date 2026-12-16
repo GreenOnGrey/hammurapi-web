@@ -671,7 +671,7 @@ export interface FeatureCost { total: CostSum; items: CostItem[]; canViewLog: bo
 
 export interface RunLogEntry {
   id: string;
-  kind: "message" | "tool" | "check" | "stalled" | "error" | "done" | "step" | "expired";
+  kind: "message" | "tool" | "check" | "stalled" | "error" | "done" | "step" | "expired" | "status";
   at?: string;
   text?: string;
   tool?: string;
@@ -699,6 +699,8 @@ export interface PRDTO {
   byAgent: boolean;
   state: "open" | "merged" | "closed";
   review: "none" | "required" | "changes_requested" | "approved" | "not_required";
+  /** whether the branch merges cleanly into the default branch; null — not known yet */
+  mergeable?: boolean | null;
   headSha: string;
   /** FTR.HMR.DEV-0004 R17: the checks of the provider on the head; none — no checks, null — not asked yet */
   ciStatus: "pending" | "success" | "failure" | "none" | null;

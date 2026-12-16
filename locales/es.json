@@ -1031,7 +1031,10 @@
     "services": "Servicios",
     "testCases": "Casos de prueba",
     "noTest": "sin caso de prueba",
-    "noPrShort": "sin PR"
+    "noPrShort": "sin PR",
+    "conflict": "conflicto con main",
+    "updatePr": "Actualizar PR",
+    "resolveConflicts": "Resolver conflictos"
   },
   "task": {
     "check_passed": "Comprobación superada",
@@ -1067,7 +1070,9 @@
       "no_changes": "El agente no hizo cambios",
       "git": "Error del proveedor git: {text}",
       "unbound": "El escenario no está asignado a un agente de Nabu",
-      "branch_moved": "La rama cambió tras la ejecución del agente"
+      "branch_moved": "La rama cambió tras la ejecución del agente",
+      "timeout": "La tarea superó el tiempo límite",
+      "agent_crashed": "El agente se detuvo inesperadamente. Reintente la tarea"
     },
     "retryCommit": "Reintentar el commit",
     "retryCommitHint": "Sin una nueva ejecución del agente",
@@ -1858,6 +1863,10 @@
     "error": "No se pudo cargar el registro",
     "expired": "El registro de la ejecución se eliminó al vencer su plazo ({days} días). El coste se conserva.",
     "stalled": "El agente se detuvo: {reason}",
+    "status": {
+      "queued": "En cola en Nabu",
+      "started": "En ejecución"
+    },
     "check": {
       "started": "Comprobación: {command}, intento {attempt} de {max}",
       "finished": "Comprobación: {command} — {status}"

@@ -1031,7 +1031,10 @@
     "services": "服务",
     "testCases": "测试用例",
     "noTest": "无测试用例",
-    "noPrShort": "无 PR"
+    "noPrShort": "无 PR",
+    "conflict": "与 main 冲突",
+    "updatePr": "更新 PR",
+    "resolveConflicts": "解决冲突"
   },
   "task": {
     "check_passed": "检查通过",
@@ -1067,7 +1070,9 @@
       "no_changes": "智能体未做任何更改",
       "git": "Git 提供方错误：{text}",
       "unbound": "该场景未绑定 Nabu 智能体",
-      "branch_moved": "代理运行后分支已变化"
+      "branch_moved": "代理运行后分支已变化",
+      "timeout": "任务超过了代码任务超时时间",
+      "agent_crashed": "代理意外停止，请重试任务"
     },
     "retryCommit": "重试提交",
     "retryCommitHint": "无需重新运行代理",
@@ -1858,6 +1863,10 @@
     "error": "无法加载日志",
     "expired": "运行日志已按保存期限（{days} 天）删除，费用记录保留。",
     "stalled": "代理已停止：{reason}",
+    "status": {
+      "queued": "在 Nabu 中排队",
+      "started": "运行中"
+    },
     "check": {
       "started": "检查：{command}，第 {attempt} 次（共 {max} 次）",
       "finished": "检查：{command} — {status}"

@@ -1031,7 +1031,10 @@
     "services": "Services",
     "testCases": "Testfälle",
     "noTest": "kein Testfall",
-    "noPrShort": "kein PR"
+    "noPrShort": "kein PR",
+    "conflict": "Konflikt mit main",
+    "updatePr": "PR aktualisieren",
+    "resolveConflicts": "Konflikte lösen"
   },
   "task": {
     "check_passed": "Prüfung bestanden",
@@ -1067,7 +1070,9 @@
       "no_changes": "Der Agent hat nichts geändert",
       "git": "Fehler des Git-Anbieters: {text}",
       "unbound": "Das Szenario ist keinem Nabu-Agenten zugeordnet",
-      "branch_moved": "Der Branch hat sich nach dem Lauf des Agenten geändert"
+      "branch_moved": "Der Branch hat sich nach dem Lauf des Agenten geändert",
+      "timeout": "Die Aufgabe hat das Zeitlimit überschritten",
+      "agent_crashed": "Der Agent wurde unerwartet gestoppt. Wiederholen Sie die Aufgabe"
     },
     "retryCommit": "Commit wiederholen",
     "retryCommitHint": "Ohne neuen Lauf des Agenten",
@@ -1858,6 +1863,10 @@
     "error": "Das Protokoll konnte nicht geladen werden",
     "expired": "Das Protokoll des Laufs wurde nach Ablauf gelöscht ({days} Tage). Die Kosten bleiben erhalten.",
     "stalled": "Der Agent wurde gestoppt: {reason}",
+    "status": {
+      "queued": "In der Warteschlange von Nabu",
+      "started": "Läuft"
+    },
     "check": {
       "started": "Prüfung: {command}, Versuch {attempt} von {max}",
       "finished": "Prüfung: {command} — {status}"
