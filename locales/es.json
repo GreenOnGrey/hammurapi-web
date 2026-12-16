@@ -609,6 +609,7 @@
   "errors": {
     "regenerate_unavailable": "La regeneración no está disponible: la última tarea del servicio no terminó con éxito o la funcionalidad no está en generación de código",
     "task_running": "Una tarea del servicio ya está en cola o en curso",
+    "update_pr_unavailable": "No se puede actualizar el PR: la función no está en generación de código o validación, o no hay un PR abierto",
     "comment_too_long": "El comentario supera los 4000 caracteres",
     "invalid_check": "El comando de comprobación o su tiempo límite no es válido",
     "generic": "Algo salió mal ({code}). Inténtalo de nuevo.",

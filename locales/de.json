@@ -609,6 +609,7 @@
   "errors": {
     "regenerate_unavailable": "Neugenerierung nicht möglich: die letzte Aufgabe des Service war nicht erfolgreich oder das Feature ist nicht in der Codegenerierung",
     "task_running": "Eine Aufgabe des Service ist bereits in der Warteschlange oder läuft",
+    "update_pr_unavailable": "Der PR kann nicht aktualisiert werden: das Feature ist nicht in der Code-Generierung oder Validierung oder es gibt keinen offenen PR",
     "comment_too_long": "Der Kommentar ist länger als 4000 Zeichen",
     "invalid_check": "Prüfbefehl oder Zeitlimit ist ungültig",
     "generic": "Etwas ist schiefgelaufen ({code}). Bitte erneut versuchen.",

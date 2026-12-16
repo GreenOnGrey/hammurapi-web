@@ -609,6 +609,7 @@
   "errors": {
     "regenerate_unavailable": "无法重新生成：服务的最后一个任务未成功，或功能不在代码生成阶段",
     "task_running": "该服务的任务已在队列中或正在运行",
+    "update_pr_unavailable": "无法更新 PR：功能不在代码生成或验证阶段，或没有打开的 PR",
     "comment_too_long": "评论超过 4000 个字符",
     "invalid_check": "检查命令或超时无效",
     "generic": "出现问题（{code}）。请重试。",
