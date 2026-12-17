@@ -1072,6 +1072,7 @@
       "git": "Error del proveedor git: {text}",
       "unbound": "El escenario no está asignado a un agente de Nabu",
       "branch_moved": "La rama cambió tras la ejecución del agente",
+      "conflict": "Los conflictos con la rama predeterminada no se resolvieron: {text}",
       "timeout": "La tarea superó el tiempo límite",
       "agent_crashed": "El agente se detuvo inesperadamente. Reintente la tarea"
     },
