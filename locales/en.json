@@ -1072,6 +1072,7 @@
       "git": "Git provider error: {text}",
       "unbound": "The scenario is not bound to a Nabu agent",
       "branch_moved": "The branch changed after the run of the agent",
+      "conflict": "Conflicts with the default branch were not resolved: {text}",
       "timeout": "The task did not finish within the code task timeout",
       "agent_crashed": "The agent stopped unexpectedly. Retry the task"
     },

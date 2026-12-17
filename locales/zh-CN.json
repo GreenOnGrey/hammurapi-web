@@ -1072,6 +1072,7 @@
       "git": "Git 提供方错误：{text}",
       "unbound": "该场景未绑定 Nabu 智能体",
       "branch_moved": "代理运行后分支已变化",
+      "conflict": "未解决与默认分支的冲突：{text}",
       "timeout": "任务超过了代码任务超时时间",
       "agent_crashed": "代理意外停止，请重试任务"
     },

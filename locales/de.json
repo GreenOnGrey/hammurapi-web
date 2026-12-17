@@ -1072,6 +1072,7 @@
       "git": "Fehler des Git-Anbieters: {text}",
       "unbound": "Das Szenario ist keinem Nabu-Agenten zugeordnet",
       "branch_moved": "Der Branch hat sich nach dem Lauf des Agenten geändert",
+      "conflict": "Konflikte mit dem Standardbranch wurden nicht gelöst: {text}",
       "timeout": "Die Aufgabe hat das Zeitlimit überschritten",
       "agent_crashed": "Der Agent wurde unerwartet gestoppt. Wiederholen Sie die Aufgabe"
     },
