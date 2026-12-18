@@ -17,6 +17,21 @@ export function warningText(t: T, w: string): string {
   return w;
 }
 
+/** The preparation phases of a code task before the Nabu run exists (FTR.HMR.DEV-0004 R8), by the English text of the
+ * core; an unknown or agent-reported progress is shown as it came. */
+const PROGRESS: Record<string, string> = {
+  "Reading the PR and its failed checks": "task.progress.readingPr",
+  "Merging the default branch into the PR": "task.progress.merging",
+  "Preparing the working copy": "task.progress.preparing",
+  "Uploading the working copy to Nabu": "task.progress.uploading",
+  "Starting the agent in Nabu": "task.progress.starting",
+};
+
+export function progressText(t: T, p: string): string {
+  const key = PROGRESS[p];
+  return key ? t(key) : p;
+}
+
 // eslint-disable-next-line no-control-regex
 const ANSI = /(?:\u001b|\ufffd)\[[0-9;?]*[ -/]*[@-~]/g;
 

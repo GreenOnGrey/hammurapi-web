@@ -1050,6 +1050,13 @@
     },
     "retry": "Wiederholen",
     "working": "arbeitet",
+    "progress": {
+      "readingPr": "PR und fehlgeschlagene Prüfungen werden gelesen",
+      "merging": "Standardbranch wird in den PR zusammengeführt",
+      "preparing": "Arbeitskopie wird vorbereitet",
+      "uploading": "Arbeitskopie wird in Nabu hochgeladen",
+      "starting": "Agent wird in Nabu gestartet"
+    },
     "status": {
       "queued": "In Warteschlange",
       "running": "Läuft",
@@ -1847,6 +1854,7 @@
     "open": "Protokoll",
     "download": "Log herunterladen",
     "openLive": "Protokoll · läuft",
+    "pending": "Das Protokoll erscheint, sobald der Agent startet",
     "unavailable": "Das Protokoll wurde nach Ablauf gelöscht",
     "title": "Protokoll · {subject}",
     "run": "Lauf",

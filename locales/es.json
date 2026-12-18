@@ -1050,6 +1050,13 @@
     },
     "retry": "Reintentar",
     "working": "trabajando",
+    "progress": {
+      "readingPr": "Leyendo el PR y sus comprobaciones fallidas",
+      "merging": "Fusionando la rama predeterminada en el PR",
+      "preparing": "Preparando la copia de trabajo",
+      "uploading": "Subiendo la copia de trabajo a Nabu",
+      "starting": "Iniciando el agente en Nabu"
+    },
     "status": {
       "queued": "En cola",
       "running": "En curso",
@@ -1847,6 +1854,7 @@
     "open": "Registro",
     "download": "Descargar el registro",
     "openLive": "Registro · en curso",
+    "pending": "El registro aparecerá cuando se inicie el agente",
     "unavailable": "El registro se eliminó al vencer su plazo",
     "title": "Registro · {subject}",
     "run": "ejecución",

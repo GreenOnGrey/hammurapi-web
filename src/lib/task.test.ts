@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { plainOutput, warningText } from "./task";
+import { plainOutput, progressText, warningText } from "./task";
 
 const t = (k: string, o?: Record<string, unknown>) => (o ? `${k}${JSON.stringify(o)}` : k);
 
@@ -12,6 +12,18 @@ describe("the warnings of a task", () => {
   });
   it("shows an unknown warning as it came", () => {
     expect(warningText(t, "Something new")).toBe("Something new");
+  });
+});
+
+// FTR.HMR.DEV-0004 qa PRG-01: the preparation phases of a task in the language of the interface.
+describe("the progress of a task", () => {
+  it("translates the phases of the core and keeps an agent message", () => {
+    expect(progressText(t, "Reading the PR and its failed checks")).toBe("task.progress.readingPr");
+    expect(progressText(t, "Merging the default branch into the PR")).toBe("task.progress.merging");
+    expect(progressText(t, "Preparing the working copy")).toBe("task.progress.preparing");
+    expect(progressText(t, "Uploading the working copy to Nabu")).toBe("task.progress.uploading");
+    expect(progressText(t, "Starting the agent in Nabu")).toBe("task.progress.starting");
+    expect(progressText(t, "Fixing the tests")).toBe("Fixing the tests");
   });
 });
 

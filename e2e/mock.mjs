@@ -272,7 +272,13 @@ function api(url, c) {
   if (p === "/api/v1/features/FTR.FMS.CAR-0005/gates/arch/document" && c("mock-c4")) return { ...featureDoc, readOnly: c("mock-c4") === "read",
     content: c4Arch(c("mock-c4") === "error" ? c4Block.replace("Rel(client, booking", "Rel(client, bookng").replace('"Клиент")', '"Клиент)') : c4Block) };
   if (p === "/api/v1/features/FTR.FMS.CAR-0005") return { ...feature(c("mock-feature")) };
-  if (p === "/api/v1/features/FTR.FMS.CAR-0005/implementation") return implementation;
+  if (p === "/api/v1/features/FTR.FMS.CAR-0005/implementation") {
+    if (c("mock-codegen") !== "preparing") return implementation;
+    // FTR.HMR.DEV-0004 R8: the task prepares the working copy before a Nabu run exists
+    const preparing = codeTask("tprep", "booking", "running", { nabuRunId: null, progress: "Merging the default branch into the PR",
+      createdAt: "2026-11-11T08:00:00Z", startedAt: "2026-11-11T08:00:00Z", finishedAt: null });
+    return { ...implementation, services: implementation.services.map((s) => s.service === "booking" ? { ...s, tasks: [preparing, ...s.tasks] } : s) };
+  }
   if (p === "/api/v1/features/FTR.FMS.CAR-0005/cost") return featureCost(url.searchParams.get("detail"));
   if (p === "/api/v1/features/FTR.FMS.CAR-0005/discovery") return !c("mock-discovery") ? { ref: "ftr", document: null, files: [] } : { ref: "ftr",
     document: { path: "specs/FMS/CAR/FTR.FMS.CAR-0005/discovery/discovery.md", markdown: discoveryMd, blobSha: "d0" }, files: discoveryFiles };
