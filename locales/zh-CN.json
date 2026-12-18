@@ -1050,6 +1050,13 @@
     },
     "retry": "重试",
     "working": "进行中",
+    "progress": {
+      "readingPr": "正在读取 PR 及其失败的检查",
+      "merging": "正在将默认分支合并到 PR",
+      "preparing": "正在准备工作副本",
+      "uploading": "正在将工作副本上传到 Nabu",
+      "starting": "正在 Nabu 中启动代理"
+    },
     "status": {
       "queued": "排队中",
       "running": "运行中",
@@ -1847,6 +1854,7 @@
     "open": "日志",
     "download": "下载日志",
     "openLive": "日志 · 进行中",
+    "pending": "代理启动后将显示日志",
     "unavailable": "日志已按保存期限删除",
     "title": "日志 · {subject}",
     "run": "运行",

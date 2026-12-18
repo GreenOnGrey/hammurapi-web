@@ -1050,6 +1050,13 @@
     },
     "retry": "Retry",
     "working": "working",
+    "progress": {
+      "readingPr": "Reading the PR and its failed checks",
+      "merging": "Merging the default branch into the PR",
+      "preparing": "Preparing the working copy",
+      "uploading": "Uploading the working copy to Nabu",
+      "starting": "Starting the agent in Nabu"
+    },
     "status": {
       "queued": "Queued",
       "running": "Running",
@@ -1847,6 +1854,7 @@
     "open": "Log",
     "download": "Download the log",
     "openLive": "Log · live",
+    "pending": "The log will appear when the agent starts",
     "unavailable": "The log was deleted after its term",
     "title": "Log · {subject}",
     "run": "run",

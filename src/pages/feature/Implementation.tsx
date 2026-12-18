@@ -12,7 +12,7 @@ import { RegenerateModal } from "./Regenerate";
 import { CostButton } from "./Cost";
 import { useRunLog, type LogRun } from "./RunLog";
 import { dateTime } from "../../lib/format";
-import { plainOutput, warningText } from "../../lib/task";
+import { plainOutput, progressText, updatePRAction, warningText } from "../../lib/task";
 
 import { Empty, Icon, Loading, Markdown, useToast } from "@green-on-grey/ui-kit";
 import { Dot } from "../../components/cycle";
@@ -65,8 +65,9 @@ function ServiceCard({ f, s }: { f: FeatureCard; s: ServiceImpl }) {
   const [regen, setRegen] = useState(false);
   // FTR.HMR.DEV-0004 R18: an expert runs the agent again once its last task is done, on code generation and validation
   const canRegenerate = latest?.status === "succeeded" && isExpertOf(f.domain) && (f.phase === "codegen" || f.phase === "validation");
-  // FTR.HMR.CMN-0007 R27: an expert updates the PR branch with the default branch, the agent resolves conflicts
-  const canUpdatePR = s.pr?.state === "open" && isExpertOf(f.domain) && (f.phase === "codegen" || f.phase === "validation");
+  // FTR.HMR.DEV-0004 R2: an expert updates the PR when it conflicts or its CI failed, not for a green PR
+  const prAction = s.pr ? updatePRAction(s.pr) : "none";
+  const canUpdatePR = prAction !== "none" && isExpertOf(f.domain) && (f.phase === "codegen" || f.phase === "validation");
   const busy = latest?.status === "queued" || latest?.status === "running";
   const updatePR = useMutation({
     mutationFn: () => api.post(`/api/v1/features/${f.uniqueId}/codegen/services/${s.service}/update-pr`),
@@ -105,10 +106,11 @@ function ServiceCard({ f, s }: { f: FeatureCard; s: ServiceImpl }) {
         <span className="grow" />
         <span className="svc-acts">
         {latest && <CostButton featureId={f.uniqueId} subject={{ kind: "service", key: s.service }} align="end" />}
-        {latest && cost.data?.canViewLog && latest.nabuRunId && (
-          <button className="btn ghost sm" title={latest.status === "running" ? t("log.openLive") : t("log.open")}
-            aria-label={latest.status === "running" ? t("log.openLive") : t("log.open")}
-            onClick={() => openLog({ runId: latest.nabuRunId!, runs, title: s.service })}>
+        {latest && cost.data?.canViewLog && (latest.nabuRunId || latest.status === "running") && (
+          <button className="btn ghost sm" disabled={!latest.nabuRunId}
+            title={latest.nabuRunId ? (latest.status === "running" ? t("log.openLive") : t("log.open")) : t("log.pending")}
+            aria-label={latest.nabuRunId ? (latest.status === "running" ? t("log.openLive") : t("log.open")) : t("log.pending")}
+            onClick={() => latest.nabuRunId && openLog({ runId: latest.nabuRunId, runs, title: s.service })}>
             <Icon name="terminal" size={16} />
           </button>
         )}
@@ -132,7 +134,7 @@ function ServiceCard({ f, s }: { f: FeatureCard; s: ServiceImpl }) {
         <div className="row small" style={{ marginBottom: 6 }}>
           {/* the stage names the generation; other kinds of a task keep their label */}
           {latest.type !== "implement" && <span className="t2">{t(`task.type.${latest.type}`)}</span>}
-          {latest.status === "running" && <><span className="ring" /><span className="t2">{latest.progress ?? t("task.working")}</span></>}
+          {latest.status === "running" && <><span className="ring" /><span className="t2">{latest.progress ? progressText(t, latest.progress) : t("task.working")}</span></>}
           {latest.error && <span className="err-text" style={{ margin: 0 }}>{taskError(t, latest)}</span>}
           {(latest.status === "failed" || latest.status === "cancelled") && (
             <button className="btn sm" disabled={retry.isPending || retried === attempt(latest)} title={latest.retry === "commit" ? t("task.retryCommitHint") : undefined}
@@ -152,7 +154,7 @@ function ServiceCard({ f, s }: { f: FeatureCard; s: ServiceImpl }) {
       {canUpdatePR && (
         <div className="row small" style={{ marginTop: 6 }}>
           <button className="btn sm" disabled={updatePR.isPending || busy} title={busy ? t("errors.task_running") : undefined} onClick={() => updatePR.mutate()}>
-            {s.pr?.mergeable === false ? t("impl.resolveConflicts") : t("impl.updatePr")}
+            {prAction === "conflict" ? t("impl.resolveConflicts") : t("impl.updatePr")}
           </button>
         </div>
       )}

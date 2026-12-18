@@ -78,6 +78,8 @@ export const SCREENS: Screen[] = [
   { name: "feature-return", path: "/features/FTR.FMS.CAR-0005/spec/arch", cookies: { "mock-feature": "return" } },
   { name: "feature-no-approval", path: "/features/FTR.FMS.CAR-0005", cookies: { "mock-feature": "noapproval" } },
   { name: "feature-codegen", path: "/features/FTR.FMS.CAR-0005/implementation", cookies: { "mock-feature": "codegen" } },
+  // FTR.HMR.DEV-0004 qa PRG-01, R8: preparation before the Nabu run — the phase text and the disabled log button
+  { name: "feature-codegen-preparing", path: "/features/FTR.FMS.CAR-0005/implementation", cookies: { "mock-feature": "codegen", "mock-codegen": "preparing" } },
   // FTR.HMR.DEV-0004 design §3.2, §3.4: the popover of the cost of a service and the panel of the log of a task
   { name: "feature-cost", path: "/features/FTR.FMS.CAR-0005/implementation", cookies: { "mock-feature": "codegen" },
     act: async (page) => { await page.getByRole("button", { name: /^Стоимость: \$41/ }).click(); await page.getByText("Чтение кэша").waitFor(); } },
