@@ -1,6 +1,16 @@
 // The texts of a code task that the core gives in English: the warnings of its result and the output of its check.
 
+import type { PRDTO } from "../api/types";
+
 type T = (k: string, o?: Record<string, unknown>) => string;
+
+/** What the service card can do with its open PR (FTR.HMR.DEV-0004 R2): resolve conflicts before updating branches. */
+export function updatePRAction(pr: Pick<PRDTO, "state" | "mergeable" | "ciStatus">): "none" | "conflict" | "checks" {
+  if (pr.state !== "open") return "none";
+  if (pr.mergeable === false) return "conflict";
+  if (pr.ciStatus === "failure") return "checks";
+  return "none";
+}
 
 /** The warnings of the result of a task (FTR.HMR.CMN-0008 R17, R20, FTR.HMR.DEV-0004 R16), by the English text of the
  * core; an unknown one is shown as it came. */

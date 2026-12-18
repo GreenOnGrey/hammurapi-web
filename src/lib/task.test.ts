@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { plainOutput, progressText, warningText } from "./task";
+import { plainOutput, progressText, updatePRAction, warningText } from "./task";
 
 const t = (k: string, o?: Record<string, unknown>) => (o ? `${k}${JSON.stringify(o)}` : k);
 
@@ -24,6 +24,21 @@ describe("the progress of a task", () => {
     expect(progressText(t, "Uploading the working copy to Nabu")).toBe("task.progress.uploading");
     expect(progressText(t, "Starting the agent in Nabu")).toBe("task.progress.starting");
     expect(progressText(t, "Fixing the tests")).toBe("Fixing the tests");
+  });
+});
+
+// FTR.HMR.DEV-0004 qa PRT-05: the update action of a service PR is needed only for conflicts or failed checks.
+describe("the PR update action", () => {
+  it("offers no action for a green or pending open PR", () => {
+    expect(updatePRAction({ state: "open", mergeable: true, ciStatus: "success" })).toBe("none");
+    expect(updatePRAction({ state: "open", mergeable: true, ciStatus: "pending" })).toBe("none");
+    expect(updatePRAction({ state: "open", mergeable: true, ciStatus: "none" })).toBe("none");
+    expect(updatePRAction({ state: "merged", mergeable: false, ciStatus: "failure" })).toBe("none");
+  });
+  it("asks for conflict resolution first, then updates for failed checks", () => {
+    expect(updatePRAction({ state: "open", mergeable: false, ciStatus: "success" })).toBe("conflict");
+    expect(updatePRAction({ state: "open", mergeable: false, ciStatus: "failure" })).toBe("conflict");
+    expect(updatePRAction({ state: "open", mergeable: true, ciStatus: "failure" })).toBe("checks");
   });
 });
 
