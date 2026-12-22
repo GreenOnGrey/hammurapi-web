@@ -2,8 +2,7 @@ import { useState } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Avatar, Icon, TopBar, type LinkComponent } from "@green-on-grey/ui-kit";
-import { NabuChatPanel, useNabuAgent } from "../chat/NabuChat";
-import { ChatRail } from "../chat/ChatRail";
+import { NabuChatPanel } from "../chat/NabuChat";
 import { GitLinkDialog } from "./GitLink";
 import { NewIssueModal } from "../pages/NewIssue";
 import { AdminNav } from "../pages/admin/nav";
@@ -94,24 +93,9 @@ export function Shell() {
         <Outlet />
         {/* the agent is the personal agent of the user in Nabu (FTR.HMR.CMN-0007 R1) */}
         <NabuChatPanel />
-        {chat.collapsed && <ChatRail kind="nabu" />}
       </div>
-      {!chat.open && (
-        <button
-          className="btn primary chat-fab"
-          onClick={() => chat.setOpen(true)}
-        >
-          <Icon name="msg" />
-          <NabuName />
-        </button>
-      )}
       <GitLinkDialog />
       {creating && <NewIssueModal onClose={() => setCreating(false)} />}
     </div>
   );
-}
-
-function NabuName() {
-  const agent = useNabuAgent();
-  return <>{agent.data?.name ?? "Nabu"}</>;
 }
