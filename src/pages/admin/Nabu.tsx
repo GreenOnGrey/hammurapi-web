@@ -5,7 +5,7 @@ import { api } from "../../api/client";
 import type { NabuScenarioRow, NabuSettingsView } from "../../api/types";
 import { errorText } from "../../lib/errors";
 import { dateTime } from "../../lib/format";
-import { Icon, Loading, useToast } from "@green-on-grey/ui-kit";
+import { Icon, Loading, Select, useToast } from "@green-on-grey/ui-kit";
 
 // FTR.HMR.CMN-0006 R8, tech §3.3: the connection to Nabu and the binding
 // "scenario → service agent of Nabu". FTR.HMR.CMN-0007 R4, design §3.6: an
@@ -79,14 +79,16 @@ export function NabuAdmin() {
               <tr key={row.name}>
                 <td>{t(`llm.scenario.${row.name}`)}</td>
                 <td>
-                  <select className="inp" value={v.scenarios[row.name] ?? ""} disabled={!v.connected || bind.isPending}
-                    aria-label={t(`llm.scenario.${row.name}`)} onChange={(e) => bind.mutate({ [row.name]: e.target.value || null })}>
-                    <option value="">{t("admin.nabu.notBound")}</option>
-                    {v.agents.map((a) => <option key={a.name} value={a.name}>{a.name}</option>)}
-                    {v.scenarios[row.name] && !v.agents.some((a) => a.name === v.scenarios[row.name]) && (
-                      <option value={v.scenarios[row.name]}>{v.scenarios[row.name]}</option>
-                    )}
-                  </select>
+                  <fieldset disabled={!v.connected || bind.isPending} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
+                    <Select value={v.scenarios[row.name] ?? ""} label={t(`llm.scenario.${row.name}`)}
+                      onChange={(value) => bind.mutate({ [row.name]: value || null })}
+                      options={[
+                        { value: "", label: t("admin.nabu.notBound") },
+                        ...v.agents.map((a) => ({ value: a.name, label: a.name })),
+                        ...(v.scenarios[row.name] && !v.agents.some((a) => a.name === v.scenarios[row.name])
+                          ? [{ value: v.scenarios[row.name], label: v.scenarios[row.name] }] : []),
+                      ]} />
+                  </fieldset>
                   {(() => {
                     const w = scenarioWarning(row, v.scenarios[row.name], v.agents);
                     return w && <div className="small scenario-warn"><Icon name="alert" size={14} /> {t(`admin.nabu.${w}`)}</div>;

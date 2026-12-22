@@ -11,7 +11,7 @@ import type {
   MissingCatalog,
 } from "../../api/types";
 import { errorText } from "../../lib/errors";
-import { Icon, Loading, Modal, Switch, useToast } from "@green-on-grey/ui-kit";
+import { Icon, Loading, Modal, Select, Switch, useToast } from "@green-on-grey/ui-kit";
 
 const KEY_RE = /^[A-Z][A-Z0-9]{1,9}$/;
 
@@ -353,19 +353,9 @@ function SystemModal({
       }
     >
       <div className="field">
-        <label htmlFor="sm-domain">{t("newFeature.domain")}</label>
-        <select
-          id="sm-domain"
-          className="inp"
-          value={domain}
-          onChange={(e) => setDomain(e.target.value)}
-        >
-          {domains.map((d) => (
-            <option key={d.key} value={d.key}>
-              {d.key} — {d.name}
-            </option>
-          ))}
-        </select>
+        <label>{t("newFeature.domain")}</label>
+        <Select value={domain} label={t("newFeature.domain")} onChange={setDomain}
+          options={domains.map((d) => ({ value: d.key, label: `${d.key} — ${d.name}` }))} />
       </div>
       <div className="two">
         <div className="field">

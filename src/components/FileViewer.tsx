@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
-import { Icon, Loading } from "@green-on-grey/ui-kit";
+import { Icon, Loading, Select } from "@green-on-grey/ui-kit";
 import { api, ApiError, qs } from "../api/client";
 import { apiUrl } from "../api/base";
 import type { SpecFile } from "../api/types";
@@ -130,19 +130,16 @@ export function FileViewer({
           <Icon name={isHtml || contract ? "code" : "image"} size={16} />
           <b id="fileviewer-name" className="fileviewer-name">{file.name}</b>
           {files.length > 1 && (
-            <select
-              className="inp fileviewer-pick"
-              aria-label={t("spec.files")}
+            <Select
+              className="fileviewer-pick"
+              label={t("spec.files")}
               value={file.name}
-              onChange={(e) => {
-                setName(e.target.value);
+              onChange={(picked) => {
+                setName(picked);
                 setNatural(false);
               }}
-            >
-              {files.map((f) => (
-                <option key={f.name} value={f.name}>{f.name}</option>
-              ))}
-            </select>
+              options={files.map((f) => ({ value: f.name, label: f.name }))}
+            />
           )}
           <span className="fileviewer-grow" />
           {!isHtml && !contract && (

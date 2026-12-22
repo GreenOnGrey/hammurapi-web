@@ -6,7 +6,7 @@ import { invalidateCycle, keys, useDomains, useServices } from "../../api/querie
 import type { DeploySettings, ServiceDTO } from "../../api/types";
 import { useSession } from "../../app/session";
 import { errorText } from "../../lib/errors";
-import { Icon, Loading, Modal, useToast } from "@green-on-grey/ui-kit";
+import { Icon, Loading, Modal, Select, useToast } from "@green-on-grey/ui-kit";
 import { AgentFields, useAgentSettings } from "../feature/Autonomy";
 import { ServiceCiSection } from "./CiCheck";
 
@@ -104,11 +104,9 @@ function ServiceModal({ s, onClose }: { s: ServiceDTO | null; onClose: () => voi
           <div className="field"><label htmlFor="sv-name">{t("admin.domains.name")}</label>
             <input id="sv-name" className="inp" value={name} onChange={(e) => setName(e.target.value)} /></div>
         </div>
-        <div className="field"><label htmlFor="sv-system">{t("admin.services.system")}</label>
-          <select id="sv-system" className="inp" value={system} onChange={(e) => setSystem(e.target.value)}>
-            <option value="">—</option>
-            {systems.map((x) => <option key={x} value={x}>{x}</option>)}
-          </select></div>
+        <div className="field"><label>{t("admin.services.system")}</label>
+          <Select value={system} label={t("admin.services.system")} onChange={setSystem}
+            options={[{ value: "", label: "—" }, ...systems.map((x) => ({ value: x, label: x }))]} /></div>
         <div className="field"><label htmlFor="sv-repo">{t("admin.services.repo")}</label>
           <input id="sv-repo" className="inp mono" value={repo} placeholder="team/booking" onChange={(e) => setRepo(e.target.value)} /></div>
         <div className="field"><label htmlFor="sv-owner">{t("admin.services.ownerRef")}</label>

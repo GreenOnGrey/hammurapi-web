@@ -14,7 +14,7 @@ import type {
 import { SPEC_SCAN_INTERVALS } from "../../api/types";
 import { errorText } from "../../lib/errors";
 import { dateTime, duration } from "../../lib/format";
-import { Icon, Loading, useToast } from "@green-on-grey/ui-kit";
+import { Icon, Loading, Select, useToast } from "@green-on-grey/ui-kit";
 import { adminPath } from "./paths";
 import { useSession } from "../../app/session";
 import { CiCheckRow, CiTokenRow } from "./CiCheck";
@@ -89,19 +89,9 @@ export function SpecScanSection() {
         style={{ gap: 12, flexWrap: "wrap", alignItems: "flex-end" }}
       >
         <div className="field" style={{ margin: 0 }}>
-          <label htmlFor="scan-iv">{t("specScan.interval")}</label>
-          <select
-            id="scan-iv"
-            className="inp"
-            value={current}
-            onChange={(e) => setIv(e.target.value as SpecScanInterval)}
-          >
-            {SPEC_SCAN_INTERVALS.map((v) => (
-              <option key={v} value={v}>
-                {t(`specScan.every.${v}`)}
-              </option>
-            ))}
-          </select>
+          <label>{t("specScan.interval")}</label>
+          <Select value={current} label={t("specScan.interval")} onChange={(v) => setIv(v as SpecScanInterval)}
+            options={SPEC_SCAN_INTERVALS.map((v) => ({ value: v, label: t(`specScan.every.${v}`) }))} />
         </div>
         <div className="field" style={{ margin: 0 }}>
           <label>{t("specScan.branch")}</label>

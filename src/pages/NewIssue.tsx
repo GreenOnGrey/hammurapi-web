@@ -7,7 +7,7 @@ import { invalidateCycle, useDomains } from "../api/queries";
 import type { IssueType } from "../api/types";
 import { useSession } from "../app/session";
 import { errorText } from "../lib/errors";
-import { Icon, Modal } from "@green-on-grey/ui-kit";
+import { Icon, Modal, Select } from "@green-on-grey/ui-kit";
 
 /** New issue: any user creates one; Discovery starts right away (R1, R4). */
 export function NewIssueModal({ onClose }: { onClose: () => void }) {
@@ -51,10 +51,9 @@ export function NewIssueModal({ onClose }: { onClose: () => void }) {
         </div>
         <div className="hint" style={{ marginTop: -6, marginBottom: 12 }}>{t(`newIssue.typeHint.${type}`)}</div>
         <div className="field">
-          <label htmlFor="ni-domain">{t("newIssue.domain")}</label>
-          <select id="ni-domain" className="inp" value={d?.key ?? ""} onChange={(e) => setDomain(e.target.value)}>
-            {domains.data?.map((x) => <option key={x.key} value={x.key}>{x.key} — {x.name}</option>)}
-          </select>
+          <label>{t("newIssue.domain")}</label>
+          <Select value={d?.key ?? ""} label={t("newIssue.domain")} onChange={setDomain}
+            options={domains.data?.map((x) => ({ value: x.key, label: `${x.key} — ${x.name}` })) ?? []} />
         </div>
         {domains.data?.length === 0 && <div className="banner warn">{t("newFeature.noDictionary")}</div>}
         <div className="field">

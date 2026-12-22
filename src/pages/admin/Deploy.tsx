@@ -5,7 +5,7 @@ import { api } from "../../api/client";
 import { keys, useServices } from "../../api/queries";
 import type { DeployConfig, DeploySettings, DeployType } from "../../api/types";
 import { errorText } from "../../lib/errors";
-import { Icon, Loading, useToast } from "@green-on-grey/ui-kit";
+import { Icon, Loading, Select, useToast } from "@green-on-grey/ui-kit";
 
 const DEFAULT_PARAMS = `service={service}
 ref={ref}
@@ -131,9 +131,10 @@ function EnvForm({ env }: { env: "production" | "stage" }) {
         <>
           <h3 className="group-h">{t("admin.deploy.test")}</h3>
           <div className="row">
-            <select className="inp" style={{ maxWidth: 220 }} value={testService} onChange={(e) => setTestService(e.target.value)}>
-              {services.data?.map((s) => <option key={s.key} value={s.key}>{s.key}</option>)}
-            </select>
+            <div style={{ minWidth: 180, maxWidth: 220 }}>
+              <Select value={testService} label={t("admin.deploy.test")} onChange={setTestService}
+                options={services.data?.map((s) => ({ value: s.key, label: s.key })) ?? []} />
+            </div>
             <button className="btn sm" disabled={test.isPending} onClick={() => test.mutate()}>{t("admin.deploy.testRun")}</button>
           </div>
           {testResult && <p className="small">{testResult}</p>}
