@@ -23,7 +23,7 @@ import type {
 } from "../api/types";
 import { DISCOVERY, SPEC_AREAS, type SpecArea } from "../api/types";
 import { MarkdownEditor } from "../editor/MarkdownEditor";
-import { Empty, Icon, Loading, useToast } from "@green-on-grey/ui-kit";
+import { Empty, Icon, Loading, Select, useToast } from "@green-on-grey/ui-kit";
 import { PhaseBadge } from "../components/cycle";
 import { FileViewer, rawUrl } from "../components/FileViewer";
 import { bytes, dateTime } from "../lib/format";
@@ -582,24 +582,16 @@ function DocumentView({
       {d.toc.length > 0 && (
         <nav className="spectoc" aria-label={t("spec.toc")}>
           <div className="lab">{t("spec.toc")}</div>
-          <select
-            className="inp tocselect"
-            aria-label={t("spec.toc")}
+          <Select
+            className="tocselect"
+            label={t("spec.toc")}
             value={active}
-            onChange={(e) =>
-              document
-                .getElementById(e.target.value)
-                ?.scrollIntoView({ behavior: "smooth" })
-            }
-          >
-            <option value="">{t("spec.toc")}</option>
-            {d.toc.map((h) => (
-              <option key={h.slug} value={h.slug}>
-                {h.level === 3 ? "  " : ""}
-                {h.text}
-              </option>
-            ))}
-          </select>
+            onChange={(v) => document.getElementById(v)?.scrollIntoView({ behavior: "smooth" })}
+            options={[
+              { value: "", label: t("spec.toc") },
+              ...d.toc.map((h) => ({ value: h.slug, label: `${h.level === 3 ? "  " : ""}${h.text}` })),
+            ]}
+          />
           {d.toc.map((h) => (
             <a
               key={h.slug}

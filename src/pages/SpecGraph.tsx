@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Empty, Graph, Icon, Loading } from "@green-on-grey/ui-kit";
+import { Empty, Graph, Icon, Loading, Select } from "@green-on-grey/ui-kit";
 import type { GraphEdge, GraphNode, GraphRow, GraphSelection } from "@green-on-grey/ui-kit";
 import { api } from "../api/client";
 import { keys, useDraftLinks, useFeature } from "../api/queries";
@@ -206,14 +206,10 @@ export function SpecGraphPage() {
         {t("spec.graph.title")}
       </div>
       <div className="graphbar" role="group" aria-label={t("spec.graph.filters")}>
-        <select className="inp graphsel" value={domain} aria-label={t("spec.domain")} onChange={(e) => set({ domain: e.target.value, system: null })}>
-          <option value="">{t("spec.allDomains")}</option>
-          {[...(view?.groupOf.keys() ?? [])].map((d) => <option key={d} value={d}>{d}</option>)}
-        </select>
-        <select className="inp graphsel" value={system} aria-label={t("spec.graph.system")} onChange={(e) => set({ system: e.target.value })}>
-          <option value="">{t("spec.graph.allSystems")}</option>
-          {systems.map((s) => <option key={s} value={s}>{s}</option>)}
-        </select>
+        <Select className="graphsel" value={domain} label={t("spec.domain")} onChange={(v) => set({ domain: v, system: null })}
+          options={[{ value: "", label: t("spec.allDomains") }, ...[...(view?.groupOf.keys() ?? [])].map((d) => ({ value: d, label: d }))]} />
+        <Select className="graphsel" value={system} label={t("spec.graph.system")} onChange={(v) => set({ system: v })}
+          options={[{ value: "", label: t("spec.graph.allSystems") }, ...systems.map((s) => ({ value: s, label: s }))]} />
         <div className="seg" role="group" aria-label={t("spec.graph.kinds")}>
           {KINDS.map((k) => (
             <button key={k} type="button" aria-pressed={kinds.includes(k)} onClick={() => toggleKind(k)}>

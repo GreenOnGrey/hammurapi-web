@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Icon } from "@green-on-grey/ui-kit";
+import { Icon, Select } from "@green-on-grey/ui-kit";
 import { apiUrl } from "../../api/base";
 import { qs } from "../../api/client";
 import { useGateFiles } from "../../api/queries";
@@ -87,9 +87,8 @@ export function GateView({ featureId, area, children }: { featureId: string; are
         {mockup && file && (
           <>
             {list.length > 1 ? (
-              <select className="inp gateview-file" aria-label={t("gate.view.file")} value={file.name} onChange={(e) => set({ file: e.target.value })}>
-                {list.map((f) => <option key={f.name} value={f.name}>{api ? contractLabel(f) : f.name}</option>)}
-              </select>
+              <Select className="gateview-file" label={t("gate.view.file")} value={file.name} onChange={(name) => set({ file: name })}
+                options={list.map((f) => ({ value: f.name, label: api ? contractLabel(f) : f.name }))} />
             ) : (
               <span className="gateview-name mono">{api ? contractLabel(file) : file.name}</span>
             )}

@@ -9,7 +9,7 @@ import type { DiscoveryView, FeatureSummary, IssueCard, List, Revision } from ".
 import { useChatContext, useSession } from "../app/session";
 import { errorText } from "../lib/errors";
 import { dateTime, relativeTime } from "../lib/format";
-import { Empty, Icon, Loading, Markdown, Modal, useToast } from "@green-on-grey/ui-kit";
+import { Empty, Icon, Loading, Markdown, Modal, Select, useToast } from "@green-on-grey/ui-kit";
 import { AgentMark, IssueStatusBadge, IssueTypeBadge, KeyList, KeyLink } from "../components/cycle";
 import { BlockedBanner } from "../components/BlockedBanner";
 import { EstimateBlock, EstimateChip, discoveryBody } from "./IssueEstimate";
@@ -323,11 +323,12 @@ function DiscoveryEditModal({ is, d, onClose }: { is: IssueCard; d?: DiscoveryVi
     <div className="field" key={k}>
       <label htmlFor={`disc-${k}`}>{t(`issue.${k}`)}</label>
       {k === "source" ? (
-        <select id="disc-source" className="inp" value={m.source} onChange={(e) => setM({ ...m, source: e.target.value })}>
-          <option value="">{t("disc.measure.noSource")}</option>
-          {sources.data?.items.map((s) => <option key={s.name} value={s.name}>{s.name} ({s.type})</option>)}
-          {m.source && !sources.data?.items.some((s) => s.name === m.source) && <option value={m.source} disabled>{m.source}</option>}
-        </select>
+        <Select value={m.source} label={t(`issue.${k}`)} onChange={(source) => setM({ ...m, source })}
+          options={[
+            { value: "", label: t("disc.measure.noSource") },
+            ...(sources.data?.items.map((s) => ({ value: s.name, label: `${s.name} (${s.type})` })) ?? []),
+            ...(m.source && !sources.data?.items.some((s) => s.name === m.source) ? [{ value: m.source, label: m.source }] : []),
+          ]} />
       ) : (
         <input id={`disc-${k}`} className={`inp${k === "query" ? " mono" : ""}`} value={m[k]} onChange={(e) => setM({ ...m, [k]: e.target.value })} />
       )}
@@ -395,18 +396,15 @@ function AcceptModal({ is, d, onClose }: { is: IssueCard; d?: DiscoveryView; onC
       )}
       {fixMode ? (
         <div className="field">
-          <label htmlFor="acc-parent">{t("accept.parent")}</label>
-          <select id="acc-parent" className="inp" value={parent} onChange={(e) => setParent(e.target.value)}>
-            <option value="">—</option>
-            {released.data?.items.map((f) => <option key={f.uniqueId} value={f.uniqueId}>{f.uniqueId} {f.title}</option>)}
-          </select>
+          <label>{t("accept.parent")}</label>
+          <Select value={parent} label={t("accept.parent")} onChange={setParent}
+            options={[{ value: "", label: "—" }, ...(released.data?.items.map((f) => ({ value: f.uniqueId, label: `${f.uniqueId} ${f.title}` })) ?? [])]} />
         </div>
       ) : (
         <div className="field">
-          <label htmlFor="acc-system">{t("newFeature.system")}</label>
-          <select id="acc-system" className="inp" value={sys} onChange={(e) => setSystem(e.target.value)}>
-            {dom?.systems.map((s) => <option key={s.key} value={s.key}>{s.key} — {s.name}</option>)}
-          </select>
+          <label>{t("newFeature.system")}</label>
+          <Select value={sys} label={t("newFeature.system")} onChange={setSystem}
+            options={dom?.systems.map((s) => ({ value: s.key, label: `${s.key} — ${s.name}` })) ?? []} />
         </div>
       )}
       {!fixMode && nextNum !== undefined && (
@@ -489,10 +487,9 @@ function MoveModal({ is, onClose }: { is: IssueCard; onClose: () => void }) {
       </>
     }>
       <div className="field">
-        <label htmlFor="mv-domain">{t("move.domain")}</label>
-        <select id="mv-domain" className="inp" value={target} onChange={(e) => setDomain(e.target.value)}>
-          {domains.data?.filter((d) => d.key !== is.domain).map((d) => <option key={d.key} value={d.key}>{d.key} — {d.name}</option>)}
-        </select>
+        <label>{t("move.domain")}</label>
+        <Select value={target} label={t("move.domain")} onChange={setDomain}
+          options={domains.data?.filter((d) => d.key !== is.domain).map((d) => ({ value: d.key, label: `${d.key} — ${d.name}` })) ?? []} />
         <div className="hint">{t("move.hint", { key: is.key })}</div>
       </div>
       {go.error && <div className="err-text">{errorText(t, go.error)}</div>}
